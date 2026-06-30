@@ -1,0 +1,539 @@
+/* ==========================================================================
+   1. CORE VARIABLES & BASIC STYLES
+   ========================================================================== */
+:root {
+    --primary: #FFD404;
+    --dark: #1e1e1e;
+    --navbar-top: #383838;
+    --white: #FFFFFF;
+    --bg-light: #FFFFFF;
+    --max-width-global: 1400px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: #333333;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding-top: 150px;
+}
+
+/* ==========================================================================
+   2. DOUBLE NAVBAR - INTERACTIVE RUNNING UNDERLINE LINE ENGINE
+   ========================================================================== */
+.navbar-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.top-social-bar {
+    background-color: var(--navbar-top);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+    width: 100%;
+}
+
+.top-social-bar a {
+    color: #cccccc;
+    font-size: 16px;
+    padding: 0 20px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.top-social-bar a:hover { 
+    color: var(--primary); 
+}
+
+.top-social-bar .sekat-garis {
+    width: 1px;
+    height: 14px;
+    background-color: #555555;
+}
+
+.main-nav-bar {
+    background-color: var(--primary);
+    width: 100%;
+}
+
+.nav-container-inside {
+    max-width: var(--max-width-global);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.nav-logo {
+    color: #111111;
+    font-weight: 800;
+    font-size: 1.7rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.nav-menu-wrapper {
+    position: relative;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li { 
+    margin-left: 20px; 
+}
+
+.nav-menu li a {
+    color: #111111;
+    text-decoration: none !important;
+    font-weight: bold;
+    font-size: 15px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    display: block;
+}
+
+/* Garis bawah navbar dinamis meluncur (Sliding Effect) */
+.nav-underline-line {
+    position: absolute;
+    bottom: -6px;
+    height: 3px;
+    background-color: #111111;
+    transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 10;
+    border-radius: 2px;
+    pointer-events: none;
+    width: 0;
+    left: 0;
+}
+
+/* ==========================================================================
+   3. MENU DAY NAVIGATION SYSTEM (SWIPE FUNCTONALITY INTACT)
+   ========================================================================== */
+.day-navigation-container {
+    max-width: 650px;
+    margin: 30px auto 20px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 0 40px;
+    box-sizing: border-box;
+}
+
+.day-navigation-container::before {
+    content: ''; position: absolute; left: 40px; top: 0; bottom: 0; width: 20px;
+    background: linear-gradient(to right, var(--bg-light), transparent); z-index: 2; pointer-events: none;
+}
+
+.day-navigation-container::after {
+    content: ''; position: absolute; right: 40px; top: 0; bottom: 0; width: 20px;
+    background: linear-gradient(to left, var(--bg-light), transparent); z-index: 2; pointer-events: none;
+}
+
+.arrow-btn {
+    background: transparent;
+    border: none;
+    color: #1e1e1e;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    transition: all 0.2s;
+}
+
+.arrow-btn:hover { 
+    color: var(--primary); 
+}
+
+.arrow-left { left: 5px; }
+.arrow-right { right: 5px; }
+
+.day-swiper-outer {
+    overflow: hidden;
+    width: 100%;
+    padding: 4px 0;
+    cursor: grab;
+}
+
+.day-swiper-outer:active { 
+    cursor: grabbing; 
+}
+
+.day-swiper-wrapper {
+    display: flex;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    width: 100%;
+}
+
+.day-item {
+    flex: 0 0 calc(20% - 8px);
+    margin: 0 4px;
+    height: 52px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+}
+
+.day-item::before {
+    content: ''; position: absolute; left: 0; bottom: 0; width: 12px; height: 12px;
+    border-left: 2px solid #cccccc; border-bottom: 2px solid #cccccc; transition: border-color 0.2s;
+}
+
+.day-item::after {
+    content: ''; position: absolute; right: 0; top: 0; width: 12px; height: 12px;
+    border-right: 2px solid #cccccc; border-top: 2px solid #cccccc; transition: border-color 0.2s;
+}
+
+.day-item .day-title { font-size: 12px; font-weight: bold; color: #777777; text-transform: uppercase; }
+.day-item .day-date { font-size: 9px; color: #999999; margin-top: 1px; text-transform: uppercase; }
+
+.day-item .penanda-garis {
+    width: 15px;
+    height: 2px;
+    background-color: transparent; 
+    margin-top: 3px;
+}
+
+.day-item.active::before { border-left-color: var(--primary); border-bottom-color: var(--primary); }
+.day-item.active::after { border-right-color: var(--primary); border-top-color: var(--primary); }
+.day-item.active .day-title { color: #111111; }
+.day-item.active .day-date { color: #111111; font-weight: bold; }
+
+.day-item.is-hari-ini .penanda-garis { 
+    background-color: var(--primary) !important; 
+}
+
+/* ==========================================================================
+   4. MATCH CARD SYSTEM WITH PRESERVING HOVER AUTO-EXPAND & REAL SHADOW GLOW
+   ========================================================================== */
+.container { 
+    max-width: var(--max-width-global); 
+    margin: 0 auto; 
+    padding: 20px 0; 
+    box-sizing: border-box; 
+}
+
+.section-title-wrap { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    border-bottom: 2px solid #eeeeee; 
+    padding-bottom: 15px; 
+    margin-bottom: 30px; 
+}
+
+.yellow-bar { 
+    width: 6px; 
+    height: 35px; 
+    background-color: var(--primary); 
+}
+
+.dynamic-title { 
+    font-size: 1.6rem; 
+    font-weight: bold; 
+    color: #111111; 
+    text-transform: uppercase; 
+}
+
+.match-card {
+    background: #2b2b2b;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #3a3a3a;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* KEMBALIKAN MUTLAK: Efek glow shadow kuning menyala premium saat disorot */
+.match-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 35px rgba(255, 212, 4, 0.45), 0 10px 25px rgba(0, 0, 0, 0.4);
+    z-index: 5;
+}
+
+.match-main-row { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 22px 30px; 
+}
+
+.match-info-left { 
+    color: var(--primary); 
+    font-weight: bold; 
+    font-size: 17px; 
+    text-transform: uppercase; 
+    width: 210px; 
+    white-space: nowrap; 
+}
+
+.teams-vs-container { 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 35px; 
+    flex: 1; 
+    position: relative;
+}
+
+.team-block { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    width: auto; 
+    color: var(--white); 
+}
+
+.team-block.t1 { justify-content: flex-end; text-align: right; }
+.team-block.t2 { justify-content: flex-start; text-align: left; }
+.team-logo { width: 45px; height: 45px; object-fit: contain; }
+.team-name-text { font-size: 18px; font-weight: bold; }
+.vs-divider { color: #888888; font-weight: bold; font-style: italic; font-size: 18px; position: relative; }
+
+.vs-arrow-container {
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.extend-arrow-icon {
+    color: var(--primary);
+    font-size: 11px;
+    animation: arrowBounceMotion 0.6s infinite alternate ease-in-out;
+}
+
+@keyframes arrowBounceMotion {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(4px); }
+}
+
+.status-indicator-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--primary) !important; 
+    color: #383838 !important; 
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px; 
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    width: 85px;
+    text-decoration: none !important;
+}
+
+.dot-indicator {
+    width: 9px; 
+    height: 9px;
+    background-color: #383838 !important; 
+    border-radius: 50%;
+}
+
+.status-indicator-badge.live-mode .dot-indicator {
+    animation: liveRadarPulse 0.8s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   5. EXTEND SCORE AREA (PRECISE VERTICAL-HORIZONTAL CENTER BELOW VS DIVIDER)
+   ========================================================================== */
+.match-extend-details {
+    max-height: 0;
+    overflow: hidden;
+    background: #222222;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding: 0 30px;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+}
+
+/* FITUR HOVER AUTO-EXPAND JALAN UTUH */
+.match-card:hover .match-extend-details {
+    max-height: 95px; 
+    padding: 15px 30px;
+    border-top: 1px solid #444444; 
+}
+
+.score-center-board { 
+    text-align: center; 
+    background: transparent; 
+    padding: 0; 
+    border: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.score-title { font-size: 12px; color: var(--primary); font-weight: bold; text-transform: uppercase; margin-bottom: 2px; width: 100%; text-align: center; }
+.score-numbers { font-size: 1.8rem; font-weight: 800; color: var(--white); letter-spacing: 6px; width: 100%; text-align: center; }
+
+/* ==========================================================================
+   6. BORDERLESS LEADERBOARD TABLE WITH COLORIZED HEADER & LARGE LOGOS
+   ========================================================================== */
+.poin-table-wrapper { 
+    background: transparent; 
+    border: none; 
+    border-radius: 0; 
+    padding: 10px 0; 
+    color: #333333; 
+}
+
+.poin-esports-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    text-align: left; 
+}
+
+.poin-esports-table thead tr {
+    background-color: #FFD404 !important;
+}
+
+.poin-esports-table th { 
+    color: #111111 !important; 
+    padding: 16px 14px; 
+    font-weight: 800; 
+    text-transform: uppercase; 
+    font-size: 13px; 
+    border-bottom: 2px solid #111111; 
+}
+
+.poin-esports-table td { 
+    padding: 16px 14px; 
+    border-bottom: 1px solid #eeeeee; 
+    font-weight: bold; 
+    font-size: 15px; 
+    color: #333333;
+    transition: background 0.2s ease;
+}
+
+.poin-esports-table tr:hover td { 
+    background: #f4f4f4; 
+}
+
+.leaderboard-logo-img {
+    width: 65px; 
+    height: 35px; 
+    object-fit: contain;
+}
+
+.rank-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.rank-indicator { font-size: 12px; font-weight: bold; width: 14px; text-align: center; }
+.indicator-up { color: #00ff22; }
+.indicator-down { color: #ff2222; }
+.indicator-equal { color: #383838; }
+
+.rank-number { font-weight: 800; color: #666; font-size: 16px; }
+.poin-esports-table tr:nth-child(1) .rank-number { color: #FFD404; }
+.poin-esports-table tr:nth-child(2) .rank-number { color: #A0A0A0; }
+.poin-esports-table tr:nth-child(3) .rank-number { color: #CD7F32; }
+
+/* ==========================================================================
+   7. SWITCH BUTTONS DESIGN WITH SLIDING UNDERLINE (LINE REMOVED)
+   ========================================================================== */
+.playoffs-switch-container { 
+    display: flex; 
+    justify-content: center; 
+    gap: 30px; 
+    margin-bottom: 30px; 
+    position: relative;
+    border-bottom: none; 
+}
+
+.switch-playoffs-btn { 
+    background: transparent; 
+    color: #777777; 
+    border: none; 
+    padding: 10px 8px; 
+    font-weight: bold; 
+    font-size: 14px; 
+    text-transform: uppercase; 
+    cursor: pointer; 
+    transition: color 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+.switch-playoffs-btn:hover, .switch-playoffs-btn.active { 
+    color: #111111; 
+}
+.switch-indicator-line {
+    position: absolute;
+    bottom: -1px;
+    height: 3px;
+    background-color: var(--primary);
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 1;
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   8. YOUTUBE VIDEO SECTION
+   ========================================================================== */
+.video-stream-section {
+    max-width: var(--max-width-global);
+    margin: 30px auto;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    background: #000;
+}
+.video-ratio-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; 
+    height: 0;
+}
+.video-ratio-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+@keyframes liveRadarPulse {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.2; transform: scale(1.2); }
+    100% { opacity: 1; transform: scale(1); }
+}
